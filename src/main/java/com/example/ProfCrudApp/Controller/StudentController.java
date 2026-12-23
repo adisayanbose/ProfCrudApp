@@ -3,6 +3,8 @@ package com.example.ProfCrudApp.Controller;
 import com.example.ProfCrudApp.Entity.Student;
 import com.example.ProfCrudApp.Service.StudentService;
 import lombok.extern.java.Log;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,27 +20,55 @@ public class StudentController {
     }
 
     @GetMapping()
-    public List<Student> getStudents(){
-        return studentService.readStudents();
+    public ResponseEntity<List<Student>> getStudents(){
+        List<Student> students = studentService.readStudents();
+        if(students.isEmpty())
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.ok(studentService.readStudents());
     }
+
     @GetMapping("/{id}")
-    public Student getStudent(@RequestParam Long id){
-        return studentService.readStudentById(id);
+    public ResponseEntity<Student> getStudent(@RequestParam Long id){
+        Student student = studentService.readStudentById(id);
+        if(student==null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+        return ResponseEntity.ok(student);
     }
+
     @PostMapping
-    public Student postStudent(@RequestBody Student student){
-        return studentService.createStudent(student);
+    public ResponseEntity<Student> postStudent(@RequestBody Student student){
+        Student createdStudent = studentService.createStudent(student);
+        if(createdStudent == null){
+            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(null);
+        }
+        return ResponseEntity.
+                status(HttpStatus.CREATED).
+                body(createdStudent);
     }
 
     @PutMapping("/${id}")
-    public Student PutStudent(@RequestBody Student student, @RequestParam Long id){
-        return studentService.updateStudent(student,id);
+    public ResponseEntity<Student> PutStudent(@RequestBody Student student, @RequestParam Long id){
+        Student updatedStudent = studentService.updateStudent(student,id);
+        if(updatedStudent == null) {
+            return ResponseEntity.
+                    status(HttpStatus.NOT_MODIFIED).
+                    body(null);
+        }
+        return ResponseEntity.
+                ok(updatedStudent);
 
     }
 
     @DeleteMapping("/${id}")
-    public void deleteStudent(@RequestParam Long id){
-         studentService.deleteStudent(id);
+    public ResponseEntity<Student> deleteStudent(@RequestParam Long id){
+        boolean deleted= studentService.deleteStudent(id);
+        if(!deleted){
+            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(null);
+        }
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
     }
 
 

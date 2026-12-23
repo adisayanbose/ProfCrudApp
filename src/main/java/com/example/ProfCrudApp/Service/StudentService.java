@@ -24,15 +24,23 @@ public class StudentService {
     }
 
     public Student createStudent(Student student) {
+
         return studentRepository.save(student);
     }
 
     public Student updateStudent(Student student,long id){
+
         return studentRepository.save(student);
     }
 
-    public void deleteStudent(Long id){
-         studentRepository.deleteById(id);
+    public boolean deleteStudent(Long id){
+         try{
+             studentRepository.deleteById(id);
+             return true;
+         }
+         catch (Exception e) {
+             return false;
+         }
     }
 
 }
