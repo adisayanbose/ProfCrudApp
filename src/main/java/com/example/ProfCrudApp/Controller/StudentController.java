@@ -2,10 +2,8 @@ package com.example.ProfCrudApp.Controller;
 
 import com.example.ProfCrudApp.Entity.Student;
 import com.example.ProfCrudApp.Service.StudentService;
-import lombok.extern.java.Log;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

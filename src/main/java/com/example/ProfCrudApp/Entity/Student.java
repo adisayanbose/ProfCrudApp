@@ -21,4 +21,5 @@ public class Student {
     private int roll_no;
 
     private String subject;
+
 }

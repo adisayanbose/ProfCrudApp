@@ -24,12 +24,10 @@ public class StudentService {
     }
 
     public Student createStudent(Student student) {
-
         return studentRepository.save(student);
     }
 
     public Student updateStudent(Student student,long id){
-
         return studentRepository.save(student);
     }
 
