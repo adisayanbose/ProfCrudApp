@@ -1,17 +1,25 @@
 package com.example.ProfCrudApp.Service;
 
+import com.example.ProfCrudApp.DTO.CreateStudentRequestDto;
 import com.example.ProfCrudApp.Entity.Student;
+import com.example.ProfCrudApp.Mapper.StudentMapper;
 import com.example.ProfCrudApp.Repository.StudentRepository;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+
 public class StudentService {
 
     private final StudentRepository studentRepository;
 
-    public StudentService(StudentRepository studentRepository) {
+    private final StudentMapper studentMapper;
+
+    StudentService(StudentRepository studentRepository,StudentMapper studentMapper){
+        this.studentMapper= studentMapper;
         this.studentRepository = studentRepository;
     }
 
@@ -23,7 +31,8 @@ public class StudentService {
         return studentRepository.findById(id).orElse(null);
     }
 
-    public Student createStudent(Student student) {
+    public Student createStudent(CreateStudentRequestDto studentRequestDto) {
+        Student student = studentMapper.toEntity(studentRequestDto);
         return studentRepository.save(student);
     }
 

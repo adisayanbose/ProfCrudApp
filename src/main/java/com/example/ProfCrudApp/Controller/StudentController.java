@@ -1,14 +1,17 @@
 package com.example.ProfCrudApp.Controller;
 
+import com.example.ProfCrudApp.DTO.CreateStudentRequestDto;
 import com.example.ProfCrudApp.Entity.Student;
 import com.example.ProfCrudApp.Service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController("/api/student")
+@RestController
+@RequestMapping("/api/student")
 public class StudentController {
 
     StudentService studentService;
@@ -37,8 +40,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> postStudent(@RequestBody Student student){
-        Student createdStudent = studentService.createStudent(student);
+    public ResponseEntity<Student> postStudent(@Valid @RequestBody CreateStudentRequestDto studentRequestDto){
+        Student createdStudent = studentService.createStudent(studentRequestDto);
         if(createdStudent == null){
             return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(null);
         }
@@ -47,7 +50,7 @@ public class StudentController {
                 body(createdStudent);
     }
 
-    @PutMapping("/${id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Student> PutStudent(@RequestBody Student student, @RequestParam Long id){
         Student updatedStudent = studentService.updateStudent(student,id);
         if(updatedStudent == null) {
@@ -60,7 +63,7 @@ public class StudentController {
 
     }
 
-    @DeleteMapping("/${id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Student> deleteStudent(@RequestParam Long id){
         boolean deleted= studentService.deleteStudent(id);
         if(!deleted){
