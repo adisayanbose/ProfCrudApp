@@ -8,6 +8,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface StudentMapper {
 
@@ -18,6 +20,8 @@ public interface StudentMapper {
     @Mapping(target = "email",ignore = true)
     Student toEntity(UpdateStudentRequestDTO updateStudentRequestDTO);
 
-    StudentResponseDto toDto(Student student);
+    StudentResponseDto toResponseDto(Student student);
+
+    List<StudentResponseDto> toResponseDto(List<Student> studentList);
 
 }

@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 public class CreateStudentRequestDto {
 
     @NotNull(message = "age should not be null")
-    @Min(value = 18,message = "minimum age requirement no tmet")
+    @Min(value = 18,message = "minimum age requirement no met")
     private Integer age;
 
     @Email

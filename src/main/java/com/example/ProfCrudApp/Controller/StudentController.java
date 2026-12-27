@@ -1,6 +1,7 @@
 package com.example.ProfCrudApp.Controller;
 
 import com.example.ProfCrudApp.DTO.CreateStudentRequestDto;
+import com.example.ProfCrudApp.DTO.StudentResponseDto;
 import com.example.ProfCrudApp.Entity.Student;
 import com.example.ProfCrudApp.Service.StudentService;
 import jakarta.validation.Valid;
@@ -21,55 +22,37 @@ public class StudentController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<Student>> getStudents(){
-        List<Student> students = studentService.readStudents();
-        if(students.isEmpty())
-        {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
+    public ResponseEntity<List<StudentResponseDto>> getStudents(){
+        List<StudentResponseDto> students = studentService.readStudents();
         return ResponseEntity.ok(studentService.readStudents());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudent(@RequestParam Long id){
-        Student student = studentService.readStudentById(id);
-        if(student==null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
+    public ResponseEntity<StudentResponseDto> getStudent(@PathVariable Long id){
+        StudentResponseDto student = studentService.readStudentById(id);
         return ResponseEntity.ok(student);
     }
 
     @PostMapping
-    public ResponseEntity<Student> postStudent(@Valid @RequestBody CreateStudentRequestDto studentRequestDto){
-        Student createdStudent = studentService.createStudent(studentRequestDto);
-        if(createdStudent == null){
-            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(null);
-        }
+    public ResponseEntity<StudentResponseDto> postStudent(@Valid @RequestBody CreateStudentRequestDto studentRequestDto){
+        StudentResponseDto createdStudent = studentService.createStudent(studentRequestDto);
         return ResponseEntity.
                 status(HttpStatus.CREATED).
                 body(createdStudent);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Student> PutStudent(@RequestBody Student student, @RequestParam Long id){
-        Student updatedStudent = studentService.updateStudent(student,id);
-        if(updatedStudent == null) {
-            return ResponseEntity.
-                    status(HttpStatus.NOT_MODIFIED).
-                    body(null);
-        }
+    public ResponseEntity<StudentResponseDto> PutStudent(@RequestBody Student student, @PathVariable Long id){
+        StudentResponseDto updatedStudent = studentService.updateStudent(student,id);
         return ResponseEntity.
                 ok(updatedStudent);
 
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Student> deleteStudent(@RequestParam Long id){
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id) {
         boolean deleted= studentService.deleteStudent(id);
-        if(!deleted){
-            return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(null);
-        }
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Student has been deleted");
     }
 
 
